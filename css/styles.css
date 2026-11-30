@@ -1,0 +1,900 @@
+:root {
+  /* The Merry Moth palette */
+  --color-wine: #782f3c;
+  --color-evergreen: #344c3d;
+  --color-gingerbread: #956747;
+  --color-brass: #c4a36b;
+  --color-parchment: #f4e8d5;
+  --color-walnut: #382a24;
+
+  --color-cream: #fff6e7;
+  --color-paper-edge: #d6bea0;
+  --color-muted: #d8c4aa;
+  --color-shadow: #241a16;
+
+  /* Typography */
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Alegreya", Georgia, serif;
+  --font-handwritten: "Caveat", cursive;
+
+  /* Layout */
+  --page-width: 1100px;
+  --letter-width: 720px;
+  --page-gutter: clamp(16px, 4vw, 48px);
+
+  --shadow-paper: 0 4px 16px rgb(0 0 0 / 20%);
+  --transition: 250ms ease;
+}
+
+/* Reset & base */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--color-parchment);
+  background-color: var(--color-walnut);
+  background-image: radial-gradient(
+    ellipse at 50% 0%,
+    rgb(196 163 107 / 18%),
+    transparent 70%
+  );
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--color-brass);
+  outline-offset: 5px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Header */
+
+.inn-header {
+  padding: 48px var(--page-gutter) 32px;
+  text-align: center;
+}
+
+.inn-sign {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px clamp(24px, 6vw, 64px);
+  background: var(--color-evergreen);
+  border: 2px solid var(--color-brass);
+  outline: 1px solid var(--color-brass);
+  outline-offset: -8px;
+  border-radius: 12px;
+  box-shadow: var(--shadow-paper);
+}
+
+.inn-sign h1 {
+  font-size: clamp(2.5rem, 7vw, 4rem);
+}
+
+.inn-sign__emblem {
+  color: var(--color-brass);
+  font-size: 2rem;
+}
+
+.inn-sign__subtitle {
+  margin-top: 8px;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.inn-tagline {
+  margin: 24px 0 0;
+  color: var(--color-muted);
+  font-style: italic;
+}
+
+/* Main layout */
+
+.inn-main {
+  width: min(100%, var(--page-width));
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+/* Parchment */
+
+.parchment {
+  color: var(--color-walnut);
+  background-color: var(--color-parchment);
+  background-image: radial-gradient(
+    ellipse at center,
+    var(--color-cream),
+    var(--color-parchment)
+  );
+  border: 1px solid var(--color-paper-edge);
+  border-radius: 3px;
+  box-shadow: var(--shadow-paper);
+  padding: clamp(24px, 5vw, 48px);
+}
+
+.parchment h2 {
+  margin-bottom: 24px;
+  color: var(--color-wine);
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+
+.welcome-letter {
+  max-width: var(--letter-width);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.ornament {
+  display: block;
+  margin-bottom: 16px;
+  color: var(--color-gingerbread);
+  font-size: 1.75rem;
+}
+
+.signature {
+  margin-top: 24px;
+  font-family: var(--font-handwritten);
+  font-size: 1.6rem;
+  line-height: 1.3;
+  color: var(--color-wine);
+}
+
+/* Calendar */
+
+.calendar {
+  padding-block: 48px;
+}
+
+.section-heading {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.section-heading h2 {
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.section-heading p {
+  margin-top: 8px;
+  color: var(--color-muted);
+  font-style: italic;
+}
+
+.calendar__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* Footer */
+
+.inn-footer {
+  padding: 32px var(--page-gutter);
+  text-align: center;
+  color: var(--color-muted);
+}
+
+.inn-footer p {
+  margin: 8px 0;
+  font-style: italic;
+}
+
+/* Buttons */
+
+.button {
+  padding: 12px 24px;
+  border: 1px solid var(--color-wine);
+  border-radius: 4px;
+  color: var(--color-cream);
+  background: var(--color-wine);
+  transition: background-color var(--transition);
+}
+
+.button:hover {
+  background-color: var(--color-evergreen);
+  border-color: var(--color-evergreen);
+}
+
+/* Dialog */
+
+.letter-dialog {
+  width: min(600px, calc(100% - 32px));
+  max-height: 90dvh;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  overflow-y: auto;
+}
+
+.letter-dialog::backdrop {
+  background: rgb(36 26 22 / 75%);
+  backdrop-filter: blur(4px);
+}
+
+.activity-letter {
+  position: relative;
+}
+
+.letter-dialog__close {
+  position: absolute;
+  top: 8px;
+  right: 16px;
+  border: none;
+  background: transparent;
+  color: var(--color-wine);
+  font-size: 2rem;
+}
+
+.activity-letter__date {
+  color: var(--color-gingerbread);
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .calendar__grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .calendar__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Illustrated inn interior */
+
+body {
+  background-image:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgb(196 163 107 / 15%),
+      rgb(36 26 22 / 40%) 75%
+    ),
+    url("../assets/images/wood-texture.png");
+
+  background-size:
+    100% 100%,
+    1200px auto;
+  background-repeat: no-repeat, repeat;
+}
+
+.inn-header {
+  position: relative;
+  padding: 0 var(--page-gutter) 32px;
+  overflow: hidden;
+}
+
+.inn-garland {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100%;
+  max-width: none;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.inn-sign {
+  display: flex;
+  position: relative;
+  width: min(100%, 680px);
+  aspect-ratio: 2 / 1;
+  margin-inline: auto;
+
+  padding: 0;
+  border: none;
+  outline: none;
+  border-radius: 0;
+  box-shadow: none;
+
+  background: url("../assets/images/inn-sign.png") center / contain no-repeat;
+
+  container-type: inline-size;
+  z-index: 1;
+}
+
+.inn-sign h1 {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 78%;
+
+  font-size: 8cqw;
+  line-height: 1;
+  color: var(--color-cream);
+  text-shadow: 0 2px 3px rgb(0 0 0 / 50%);
+}
+
+.inn-sign__subtitle {
+  position: absolute;
+  top: 64%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70%;
+  margin: 0;
+
+  font-size: 2cqw;
+  color: var(--color-brass);
+}
+
+.inn-tagline {
+  position: relative;
+  margin-top: 12px;
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  text-shadow: 0 2px 4px rgb(0 0 0 / 50%);
+}
+
+@media (max-width: 600px) {
+  .inn-garland {
+    width: 130%;
+  }
+
+  .inn-header {
+    padding-top: 16px;
+  }
+}
+
+/* Botanical stationery */
+
+.welcome-letter {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(32px, 6vw, 64px);
+  overflow: hidden;
+}
+
+.welcome-letter::before,
+.welcome-letter::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image: url("../assets/images/parchment-corner.png");
+  background-repeat: no-repeat;
+  background-size: clamp(65px, 15vw, 140px) auto;
+}
+
+.welcome-letter::before {
+  background-position: top left;
+}
+
+.welcome-letter::after {
+  background-position: top left;
+  transform: rotate(180deg);
+}
+
+.welcome-letter .ornament {
+  margin-bottom: 12px;
+}
+
+.welcome-letter p {
+  text-wrap: pretty;
+}
+
+/* Ambient decorations */
+
+.inn-decorations {
+  pointer-events: none;
+}
+
+.inn-lantern {
+  position: absolute;
+  top: 260px;
+  width: clamp(100px, 12vw, 200px);
+  filter: drop-shadow(0 0 25px rgb(255 174 62 / 30%));
+}
+
+.inn-lantern--left {
+  left: 1.5%;
+}
+
+.inn-lantern--right {
+  right: 1.5%;
+  transform: scaleX(-1);
+}
+
+.inn-cat {
+  position: fixed;
+  bottom: 0;
+  left: 12px;
+  width: clamp(140px, 16vw, 260px);
+  filter: drop-shadow(0 8px 12px rgb(0 0 0 / 30%));
+  z-index: 3;
+}
+
+/* Keep decorations away from the reading area */
+
+@media (max-width: 1200px) {
+  .inn-lantern {
+    display: none;
+  }
+
+  .inn-cat {
+    position: relative;
+    left: auto;
+    margin: 0 auto 16px;
+    width: 180px;
+  }
+}
+
+@media (max-width: 600px) {
+  .inn-header {
+    padding-top: 0;
+  }
+
+  .inn-garland {
+    width: 100%;
+  }
+}
+:root {
+  --inn-width: 1440px;
+}
+
+.inn-wrapper {
+  position: relative;
+  max-width: var(--inn-width);
+  margin-inline: auto;
+}
+
+.inn-header {
+  position: relative;
+  padding: 0 var(--page-gutter) 32px;
+  overflow: visible;
+}
+
+.inn-garland {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100%;
+  max-width: var(--inn-width);
+  height: auto;
+  object-fit: contain;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.inn-sign {
+  z-index: 1;
+}
+
+.inn-tagline {
+  z-index: 1;
+}
+
+.inn-lantern {
+  top: 440px;
+  width: clamp(100px, 12vw, 180px);
+}
+
+.inn-lantern--left {
+  left: 5%;
+}
+
+.inn-lantern--right {
+  right: 5%;
+}
+
+.inn-cat {
+  position: absolute;
+  bottom: 0;
+  left: 16px;
+  width: 220px;
+  z-index: 1;
+}
+
+body {
+  background-color: var(--color-walnut);
+  background-image:
+      radial-gradient(
+          ellipse at 50% 10%,
+          rgb(196 163 107 / 8%),
+          rgb(36 26 22 / 35%) 80%
+      ),
+      url("../assets/images/wood-texture.webp");
+
+  background-size: 100% 100%, 1200px auto;
+  background-repeat: no-repeat, repeat;
+}
+
+.inn-lantern {
+  display: none;
+}
+
+body {
+  background-image:
+      radial-gradient(
+          ellipse 300px 400px at calc(50% - 520px) 500px,
+          rgb(255 180 80 / 14%),
+          transparent
+      ),
+      radial-gradient(
+          ellipse 300px 400px at calc(50% + 520px) 500px,
+          rgb(255 180 80 / 14%),
+          transparent
+      ),
+      linear-gradient(
+          rgb(36 26 22 / 10%),
+          rgb(36 26 22 / 35%)
+      ),
+      url("../assets/images/wood-texture.webp");
+
+  background-size:
+      100% 100%,
+      100% 100%,
+      100% 100%,
+      100% auto;
+
+  background-repeat:
+      no-repeat,
+      no-repeat,
+      no-repeat,
+      repeat;
+}
+
+
+/* =========================
+   December envelopes
+   ========================= */
+
+   .calendar__grid {
+    gap: 20px;
+}
+
+.envelope {
+    --paper: #f4e8d5;
+    --paper-light: #fff6e7;
+    --paper-dark: #d8c3a4;
+    --paper-inner: #c9ad86;
+    --paper-edge: #a98b68;
+    --number-color: var(--color-wine);
+
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 190 / 165;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+
+    transition:
+        transform 250ms ease,
+        filter 250ms ease;
+}
+
+.envelope__art {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+
+    filter: drop-shadow(
+        0 5px 4px rgb(0 0 0 / 25%)
+    );
+}
+
+/* Paper layers */
+
+.envelope__back {
+    fill: var(--paper-inner);
+    stroke: var(--paper-edge);
+}
+
+.envelope__sides {
+    fill: var(--paper-dark);
+    stroke: var(--paper-edge);
+}
+
+.envelope__pocket {
+    fill: var(--paper);
+    stroke: var(--paper-edge);
+}
+
+.envelope__flap {
+    fill: var(--paper-light);
+    stroke: var(--paper-edge);
+    transform-origin: 95px 65px;
+    transition: transform 350ms ease;
+}
+
+/* Letter tucked inside */
+
+.envelope__letter {
+    opacity: 0;
+    transform: translateY(38px);
+    transition:
+        transform 350ms ease,
+        opacity 200ms ease;
+}
+
+.envelope__letter-paper {
+    fill: var(--color-cream);
+    stroke: var(--paper-edge);
+}
+
+.envelope__letter-line {
+    stroke: var(--paper-edge);
+    opacity: 0.45;
+}
+
+/* Handwritten dates */
+
+.envelope__number {
+    fill: var(--number-color);
+    font-family: var(--font-handwritten);
+    font-size: 32px;
+    font-weight: 600;
+    text-anchor: middle;
+    dominant-baseline: middle;
+}
+
+.envelope__number--open {
+    opacity: 0;
+}
+
+/* Wax seal */
+
+.envelope__seal {
+    position: absolute;
+    top: 74.5%;
+    left: 50%;
+    width: 27%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    background:
+        url("../assets/images/wax-seal.png")
+        center / contain no-repeat;
+
+    pointer-events: none;
+    filter: drop-shadow(
+        0 2px 2px rgb(0 0 0 / 25%)
+    );
+
+    transition:
+        opacity 200ms ease,
+        transform 200ms ease;
+}
+
+/* Status decorations */
+
+.envelope__status {
+    position: absolute;
+    left: 50%;
+    bottom: 9%;
+    transform: translateX(-50%);
+    font-size: 1.2rem;
+    line-height: 1;
+    color: var(--color-evergreen);
+    pointer-events: none;
+}
+
+/* =========================
+   Envelope states
+   ========================= */
+
+/* Available */
+
+
+.envelope:not(:disabled):active {
+    transform: translateY(-1px);
+}
+
+/* Today's invitation */
+
+.envelope:not(:disabled):hover {
+  transform: translateY(-5px);
+}
+
+.envelope__art {
+  transition: filter 250ms ease;
+}
+
+.envelope:not(:disabled):hover .envelope__art {
+  filter:
+      /* brightness(1.06) */
+      drop-shadow(0 5px 4px rgb(0 0 0 / 25%));
+}
+
+.envelope__art {
+  filter: drop-shadow(0 5px 4px rgb(0 0 0 / 25%));
+}
+
+.envelope.is-today .envelope__art {
+  filter:
+      drop-shadow(0 0 8px rgb(255 196 100 / 65%))
+      drop-shadow(0 5px 4px rgb(0 0 0 / 25%));
+}
+
+.envelope.is-today:not(:disabled):hover .envelope__art {
+  filter:
+      /* brightness(1.06) */
+      drop-shadow(0 0 12px rgb(255 196 100 / 65%))
+      drop-shadow(0 5px 4px rgb(0 0 0 / 25%));
+}
+
+/* Opened */
+
+.envelope.is-opened .envelope__flap {
+    transform: scaleY(-1);
+    fill: var(--paper-inner);
+}
+
+.envelope.is-opened .envelope__letter {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.envelope.is-opened .envelope__seal {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.7);
+}
+
+.envelope.is-opened .envelope__number--closed {
+    opacity: 0;
+}
+
+.envelope.is-opened .envelope__number--open {
+    opacity: 1;
+}
+
+/* Completed */
+
+.envelope.is-completed {
+    --paper: #e5e2cb;
+    --paper-dark: #c4c6ac;
+    --paper-inner: #b0b69a;
+    --paper-edge: #929c7c;
+}
+
+.envelope.is-completed .envelope__status {
+    display: grid;
+    place-items: center;
+    width: 22%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-evergreen);
+    color: var(--color-cream);
+}
+
+/* Locked */
+
+.envelope.is-locked {
+    filter: saturate(0.35) brightness(0.8);
+    opacity: 0.8;
+}
+
+.envelope.is-locked .envelope__seal {
+    filter: grayscale(0.7);
+}
+
+.envelope.is-locked .envelope__status {
+    left: auto;
+    right: 10%;
+    bottom: 9%;
+    transform: none;
+    font-size: 0.85rem;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .calendar__grid {
+        gap: 12px;
+    }
+
+    .envelope__status {
+        font-size: 1rem;
+    }
+}
+
+
+/* =========================
+   Activity letters
+   ========================= */
+
+   .activity-letter {
+    padding: clamp(28px, 5vw, 48px);
+}
+
+.activity-letter__date {
+    margin-bottom: 12px;
+}
+
+.activity-letter__content {
+    margin-block: 24px 32px;
+}
+
+.activity-letter__content .signature {
+    margin-top: 32px;
+}
+
+#complete-activity {
+    display: block;
+    width: 100%;
+}
+
+#complete-activity.is-completed {
+    background: var(--color-evergreen);
+    border-color: var(--color-evergreen);
+}
+
+.letter-dialog[open] {
+    animation: letter-appear 250ms ease-out;
+}
+
+@keyframes letter-appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .letter-dialog[open] {
+        animation: none;
+    }
+}
